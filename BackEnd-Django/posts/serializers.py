@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import Post,PostMedia
+from .models import Post,PostMedia,Comment
 from django.db import transaction
 from foodspots.serializers import FoodSpotSerializer
 from users.serializers import PublicUserSerializer
@@ -61,3 +61,9 @@ class PostSerializer(serializers.ModelSerializer):
         read_only_fields=['user','created_at','updated_at']
 
 
+class CommentSerializer(serializers.ModelSerializer):
+
+    class Meta:
+        model= Comment
+        fields='__all__'
+        read_only_fields=['user','created_at','updated_at']
