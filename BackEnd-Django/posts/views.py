@@ -5,8 +5,8 @@ from .pagination import PostPagination
 from rest_framework.response import Response
 from rest_framework import status
 
-from .serializers import PostSerializer
-from .models import Post, PostLike
+from .serializers import PostSerializer, CommentSerializer
+from .models import Post, PostLike, Comment
 from .permissions import IsPostOwner
 
 # Create your views here.
@@ -87,4 +87,6 @@ class UnlikePostView(generics.GenericAPIView):
             {'message':'unliked the post successfully'},
             status=status.HTTP_200_OK
         )
-           
+
+class CreateCommentView(generics.CreateAPIView):
+               

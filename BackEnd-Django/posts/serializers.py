@@ -63,6 +63,17 @@ class PostSerializer(serializers.ModelSerializer):
 
 class CommentSerializer(serializers.ModelSerializer):
 
+    user = PublicUserSerializer(read_only=True)
+
+    def validate(self, attrs):
+        post=attrs.get('post')
+        reply_to=attrs.get('reply_to')
+
+        if reply_to and post!= reply_to.post:
+            raise serializers.ValidationError(
+                'you cant reply to a comment from another post'
+            )
+        return attrs
     class Meta:
         model= Comment
         fields='__all__'
