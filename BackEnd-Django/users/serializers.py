@@ -16,4 +16,4 @@ class PublicUserSerializer(serializers.ModelSerializer):
 
     class Meta:
         model =User
-        fields=['id','username']
+        fields=['id','username','profile_picture']
