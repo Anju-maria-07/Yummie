@@ -9,4 +9,5 @@ urlpatterns=[
     path('<int:pk>/delete/', views.PostDeleteView.as_view(), name='post-delete'),
     path('<int:pk>/like/', views.LikePostView.as_view(), name='post-like'),
     path('<int:pk>/unlike/', views.UnlikePostView.as_view(), name='unlike-post'),
+    path('comments/create/', views.CreateCommentView.as_view(), name='create-comments')
 ]
