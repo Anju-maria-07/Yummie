@@ -11,4 +11,5 @@ urlpatterns=[
     path('<int:pk>/unlike/', views.UnlikePostView.as_view(), name='unlike-post'),
     path('comments/create/', views.CreateCommentView.as_view(), name='create-comments'),
     path('<int:post_id>/comments/', views.CommentListView.as_view(), name='post-comments'),
+    path('comments/<int:pk>/update/', views.CommentUpdateView.as_view(), name='update-comment'),
 ]

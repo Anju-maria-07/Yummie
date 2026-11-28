@@ -7,7 +7,7 @@ from rest_framework import status
 
 from .serializers import PostSerializer, CommentSerializer
 from .models import Post, PostLike, Comment
-from .permissions import IsPostOwner
+from .permissions import IsPostOwner, IsCommentOwner
 
 # Create your views here.
 class CreatePostView(generics.CreateAPIView):
@@ -104,3 +104,9 @@ class CommentListView(generics.ListAPIView):
     def get_queryset(self):
         post_id= self.kwargs['post_id']
         return Comment.objects.filter(post_id=post_id)
+
+class CommentUpdateView(generics.UpdateAPIView):
+
+    queryset=Comment.objects.all()
+    serializer_class=CommentSerializer
+    permission_classes=[IsAuthenticated,IsCommentOwner]
