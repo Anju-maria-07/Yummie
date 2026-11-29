@@ -110,3 +110,8 @@ class CommentUpdateView(generics.UpdateAPIView):
     queryset=Comment.objects.all()
     serializer_class=CommentSerializer
     permission_classes=[IsAuthenticated,IsCommentOwner]
+
+class CommentDeleteView(generics.DestroyAPIView):
+    queryset=Comment.objects.all()
+    serializer_class=CommentSerializer
+    permission_classes=[IsAuthenticated,IsCommentOwner]
