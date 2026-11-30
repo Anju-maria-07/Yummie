@@ -81,6 +81,7 @@ class YumIt(models.Model):
         on_delete=models.CASCADE,
         related_name='yumits'
     )
+   
     created_at=models.DateTimeField(auto_now_add=True)
 
     class Meta:
@@ -113,4 +114,26 @@ class Comment(models.Model):
     def __str__(self):
         return f"{self.user.username} commented on {self.post.dish_name}"
 
+class CommentLike(models.Model):
 
+    user=models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name='comment_likes'
+    )
+    comment=models.ForeignKey(
+        Comment,
+        on_delete=models.CASCADE,
+        related_name='commentLikes'
+    )
+    created_at=models.DateTimeField(
+        auto_now_add=True
+    )
+    
+    class Meta:
+        constraints=[
+            models.UniqueConstraint(
+                fields=['user','comment'],
+                name='unique_user_comment_like'
+            )
+        ]
