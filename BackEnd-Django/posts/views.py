@@ -7,7 +7,7 @@ from rest_framework import status
 from django.shortcuts import get_object_or_404
 
 from .serializers import PostSerializer, CommentSerializer
-from .models import Post, PostLike, Comment, YumIt
+from .models import Post, PostLike, Comment, YumIt, CommentLike
 from .permissions import IsPostOwner, IsCommentOwner
 
 # Create your views here.
@@ -156,3 +156,26 @@ class RemoveYumItView(generics.GenericAPIView):
             {"message":"Removed YumIt successfully!"},
             status=status.HTTP_200_OK
         )
+
+class LikeCommentView(generics.GenericAPIView):
+    queryset=Comment.objects.all()
+    permission_classes=[IsAuthenticated]
+
+    def post(self,request,*args,**kwargs):
+        comment=self.get_object()
+
+        like, created=CommentLike.objects.get_or_create(
+         comment=comment,
+         user=request.user
+        )
+
+        if created:
+            return Response(
+                {"message":"you have successfully liked the comment."},
+                status=status.HTTP_201_CREATED
+            )
+        else:
+            return Response(
+                {"message":"you already liked the comment."},
+                status=status.HTTP_200_OK
+            )

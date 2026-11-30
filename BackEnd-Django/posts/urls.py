@@ -15,4 +15,5 @@ urlpatterns=[
     path('comments/<int:pk>/delete/', views.CommentDeleteView.as_view(), name='delete-comment'),
     path('<int:pk>/yumit/', views.YumItPostView.as_view(), name='post-yumit'),
     path('<int:pk>/remove-yumit/', views.RemoveYumItView.as_view(), name='remove-yumit'),
+    path('comments/<int:pk>/like/', views.LikeCommentView.as_view(),name='like-comment'),
 ]
