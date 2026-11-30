@@ -4,6 +4,7 @@ from rest_framework.parsers import MultiPartParser, FormParser
 from .pagination import PostPagination
 from rest_framework.response import Response
 from rest_framework import status
+from django.shortcuts import get_object_or_404
 
 from .serializers import PostSerializer, CommentSerializer
 from .models import Post, PostLike, Comment, YumIt
@@ -136,4 +137,22 @@ class YumItPostView(generics.GenericAPIView):
         return Response(
             {"message":"you have already YumIt'd the  post!"},
             status= status.HTTP_200_OK
+        )
+
+class RemoveYumItView(generics.GenericAPIView):
+    queryset=Post.objects.all()
+    permission_classes=[IsAuthenticated]
+
+    def delete(self,request,*args,**kwargs):
+        post=self.get_object()
+
+        yumit=get_object_or_404(
+            YumIt,
+            post=post,
+            user=request.user
+        )
+        yumit.delete()
+        return Response(
+            {"message":"Removed YumIt successfully!"},
+            status=status.HTTP_200_OK
         )
