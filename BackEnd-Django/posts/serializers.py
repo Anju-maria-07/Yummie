@@ -25,8 +25,9 @@ class PostSerializer(serializers.ModelSerializer):
     user = PublicUserSerializer(read_only=True)
     likes_count=serializers.SerializerMethodField()
     is_liked=serializers.SerializerMethodField()
-    yumit_count=serializers.SerializerMethodField()
+    yumits_count=serializers.SerializerMethodField()
     is_yumitted=serializers.SerializerMethodField()
+    comments_count=serializers.SerializerMethodField()
 
     media_files= serializers.ListField(
         child=serializers.FileField(),
@@ -43,7 +44,7 @@ class PostSerializer(serializers.ModelSerializer):
 
         return False
 
-    def get_yumit_count(self,obj):
+    def get_yumits_count(self,obj):
         return obj.yumits.count()
 
     def get_is_yumitted(self,obj):
@@ -53,6 +54,8 @@ class PostSerializer(serializers.ModelSerializer):
             return obj.yumits.filter(user=user).exists()
         else:
             return False
+    def get_comments_count(self,obj):
+        return obj.comments.count()
     
     @transaction.atomic
     def create(self,validated_data):
