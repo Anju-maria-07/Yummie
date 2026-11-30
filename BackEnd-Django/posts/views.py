@@ -6,7 +6,7 @@ from rest_framework.response import Response
 from rest_framework import status
 
 from .serializers import PostSerializer, CommentSerializer
-from .models import Post, PostLike, Comment
+from .models import Post, PostLike, Comment, YumIt
 from .permissions import IsPostOwner, IsCommentOwner
 
 # Create your views here.
@@ -115,3 +115,25 @@ class CommentDeleteView(generics.DestroyAPIView):
     queryset=Comment.objects.all()
     serializer_class=CommentSerializer
     permission_classes=[IsAuthenticated,IsCommentOwner]
+
+class YumItPostView(generics.GenericAPIView):
+    queryset=Post.objects.all()
+    permission_classes=[IsAuthenticated]
+
+    def post(self,request,*args,**kwargs):
+        post=self.get_object()
+
+        yumit, created = YumIt.objects.get_or_create(
+            post=post,
+            user=request.user
+        )
+        if created:
+            return Response(
+                {"message":"YumIt the post successfully!"},
+                status= status.HTTP_201_CREATED
+            )
+
+        return Response(
+            {"message":"you have already YumIt'd the  post!"},
+            status= status.HTTP_200_OK
+        )
