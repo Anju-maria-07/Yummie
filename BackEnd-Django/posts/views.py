@@ -8,6 +8,7 @@ from django.shortcuts import get_object_or_404
 
 from .serializers import PostSerializer, CommentSerializer
 from .models import Post, PostLike, Comment, YumIt, CommentLike
+from notifications.models import Notification
 from .permissions import IsPostOwner, IsCommentOwner
 
 # Create your views here.
@@ -103,6 +104,15 @@ class CreateCommentView(generics.CreateAPIView):
         else:
             recipient=comment.post.user
 
+        if recipient != self.request.user:
+            Notification.objects.create(
+                recipient=recipient,
+                actor=self.request.user,
+                comment=comment,
+                post=comment.post,
+                notification_type='comment'
+            )
+
 
 class CommentListView(generics.ListAPIView):
     serializer_class= CommentSerializer
@@ -110,7 +120,9 @@ class CommentListView(generics.ListAPIView):
 
     def get_queryset(self):
         post_id= self.kwargs['post_id']
-        return Comment.objects.filter(post_id=post_id)
+        return Comment.objects.filter(
+            post_id=post_id,
+            reply_to__isnull=True)
 
 class CommentUpdateView(generics.UpdateAPIView):
 
