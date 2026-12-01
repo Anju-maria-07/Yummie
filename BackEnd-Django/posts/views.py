@@ -95,7 +95,13 @@ class CreateCommentView(generics.CreateAPIView):
     permission_classes=[IsAuthenticated]
 
     def perform_create(self,serializer):
-        serializer.save(user=self.request.user)
+        comment=serializer.save(user=self.request.user)
+
+        if comment.reply_to:
+            recipient=comment.reply_to.user
+
+        else:
+            recipient=comment.post.user
 
 
 class CommentListView(generics.ListAPIView):
