@@ -81,7 +81,22 @@ class CommentSerializer(serializers.ModelSerializer):
 
     user = PublicUserSerializer(read_only=True)
     replies= serializers.SerializerMethodField()
+    likes_count=serializers.SerializerMethodField()
+    is_liked=serializers.SerializerMethodField()
 
+    def get_likes_count(self,obj):
+        return obj.commentLikes.count()
+
+    def get_is_liked(self,obj):
+
+        user=self.context['request'].user
+
+        if user.is_authenticated:
+            return obj.commentLikes.filter(
+                user=user).exists()
+        else:
+            return False
+        
     def validate(self, attrs):
         post=attrs.get('post')
         reply_to=attrs.get('reply_to')
