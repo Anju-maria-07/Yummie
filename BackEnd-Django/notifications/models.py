@@ -20,6 +20,12 @@ class Notification(models.Model):
         on_delete=models.CASCADE,
         related_name='send_notifications'
     )
+    comment=models.ForeignKey(
+    'posts.Comment',
+    on_delete=models.CASCADE,
+    related_name='notifications',
+    null=True, blank=True
+    )
     notification_type=models.CharField(
         max_length=20,
         choices=NOTIFICATION_TYPES
