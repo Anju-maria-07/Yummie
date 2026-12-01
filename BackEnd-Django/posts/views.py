@@ -179,3 +179,28 @@ class LikeCommentView(generics.GenericAPIView):
                 {"message":"you already liked the comment."},
                 status=status.HTTP_200_OK
             )
+        
+class UnlikeCommentView(generics.GenericAPIView):
+    queryset=Comment.objects.all()
+    permission_classes=[IsAuthenticated]
+
+    def delete(self,request,*args,**kwargs):
+        comment=self.get_object()
+        user=request.user
+
+        like=CommentLike.objects.filter(
+            user=user,
+            comment=comment
+            ).first()
+
+        if like is None:
+            return Response(
+                {"message":"you havnt liked the comment yet!"},
+                status=status.HTTP_404_NOT_FOUND
+            )
+
+        like.delete()
+        return Response(
+                {"message":"you have disliked the comment successfully!"},
+                status=status.HTTP_200_OK
+            )
