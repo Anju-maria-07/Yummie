@@ -1,8 +1,11 @@
-from rest_framework import generics
+from rest_framework import generics, status
 from rest_framework.permissions import IsAuthenticated
 from .models import Follow
 from .serializers import FollowSerializer
 from notifications.models import Notification
+from rest_framework.views import APIView
+from rest_framework.response import Response
+from django.shortcuts import get_object_or_404
 
 # Create your views here.
 
@@ -20,4 +23,20 @@ class FollowView(generics.CreateAPIView):
                 actor=self.request.user,
                 notification_type='follow'
             )
-        
+
+class UnfollowView(APIView):
+    permission_classes=[IsAuthenticated]
+
+    def delete(self,request,user_id):
+        follow=get_object_or_404(
+            Follow,
+            follower=request.user,
+            following_id=user_id
+        )
+
+        follow.delete()
+
+        return Response(
+            {'message':'user sucessfully unfollowed!'},
+            status=status.HTTP_200_OK
+        )
