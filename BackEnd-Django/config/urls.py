@@ -25,6 +25,7 @@ urlpatterns = [
     path('api/yummeet/', include('yummeet.urls')),
     path('api/posts/', include('posts.urls')),
     path('api/notifications/', include('notifications.urls')),
+    path('api/connections/', include('connections.urls')),
 ]
 
 if settings.DEBUG:
