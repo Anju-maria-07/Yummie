@@ -6,6 +6,8 @@ from notifications.models import Notification
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from django.shortcuts import get_object_or_404
+from users.serializers import PublicUserSerializer
+from django.contrib.auth import get_user_model
 
 # Create your views here.
 
@@ -40,3 +42,8 @@ class UnfollowView(APIView):
             {'message':'user sucessfully unfollowed!'},
             status=status.HTTP_200_OK
         )
+
+class FollowersListView(generics.ListAPIView):
+
+    serializer_class=FollowSerializer
+    permission_classes=[IsAuthenticated]
