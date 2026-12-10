@@ -1,5 +1,6 @@
 from rest_framework import serializers
 from .models import Follow
+from users.serializers import PublicUserSerializer
 
 class FollowSerializer(serializers.ModelSerializer):
 
@@ -25,3 +26,17 @@ class FollowSerializer(serializers.ModelSerializer):
         model=Follow
         fields='__all__'
         read_only_fields=['follower','created_at']
+
+class FollowersListSerializer(serializers.ModelSerializer):
+    follower= PublicUserSerializer(read_only=True)
+
+    class Meta:
+        model=Follow
+        fields= ['id','follower','created_at']
+
+class FollowingListSerializer(serializers.ModelSerializer):
+    following=PublicUserSerializer(read_only=True)
+
+    class Meta:
+        model= Follow
+        fields=['id','following','created_at']

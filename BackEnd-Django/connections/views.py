@@ -1,7 +1,7 @@
 from rest_framework import generics, status
 from rest_framework.permissions import IsAuthenticated
 from .models import Follow
-from .serializers import FollowSerializer
+from .serializers import FollowSerializer,FollowersListSerializer
 from notifications.models import Notification
 from rest_framework.views import APIView
 from rest_framework.response import Response
@@ -45,5 +45,10 @@ class UnfollowView(APIView):
 
 class FollowersListView(generics.ListAPIView):
 
-    serializer_class=FollowSerializer
+    serializer_class=FollowersListSerializer
     permission_classes=[IsAuthenticated]
+
+    def get_queryset(self):
+        return Follow.objects.filter(
+            following=self.request.user
+        ).select_related('follower')
