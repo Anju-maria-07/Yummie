@@ -62,3 +62,17 @@ class FollowingListView(generics.ListAPIView):
         return Follow.objects.filter(
             follower=self.request.user
         ).select_related('following')
+
+class FollowStatusView(APIView):
+    permission_classes=[IsAuthenticated]
+
+    def get(self,request,user_id):
+        is_following=Follow.objects.filter(
+            follower=request.user,
+            following_id=user_id
+        ).exists()
+
+        return Response(
+            {'is_following':is_following},
+            status=status.HTTP_200_OK
+        )
