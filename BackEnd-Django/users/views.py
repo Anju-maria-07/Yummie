@@ -1,12 +1,13 @@
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.response import Response
-from rest_framework import status
+from rest_framework import status,generics
 from django.contrib.auth import authenticate, login, logout
 from django.middleware.csrf import get_token
 from django.views.decorators.csrf import ensure_csrf_cookie, csrf_protect
 from rest_framework.permissions import IsAuthenticated
 
-from .serializers import UserSerializer
+from .serializers import UserSerializer,UserProfileSerializer
+from .models import User
 # Create your views here.
 
 @api_view(['POST'])
@@ -71,3 +72,9 @@ def logout_user(request):
         },
         status=status.HTTP_200_OK
     )
+
+class UserProfileView(generics.RetrieveAPIView):
+
+    queryset=User.objects.all()
+    serializer_class=UserProfileSerializer
+    permission_classes=[IsAuthenticated]
