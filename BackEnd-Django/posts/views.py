@@ -8,6 +8,7 @@ from django.shortcuts import get_object_or_404
 
 from .serializers import PostSerializer, CommentSerializer
 from .models import Post, PostLike, Comment, YumIt, CommentLike
+from connections.models import Follow
 from notifications.models import Notification
 from .permissions import IsPostOwner, IsCommentOwner
 
@@ -230,3 +231,15 @@ class UserPostsView(generics.ListAPIView):
     def get_queryset(self):
         user_id=self.kwargs['user_id']
         return Post.objects.filter(user_id=user_id)
+
+class HomeFeedView(generics.ListAPIView):
+    serializer_class=PostSerializer
+    permission_classes=[IsAuthenticated]
+
+    def get_queryset(self):
+
+        follow=Follow.objects.filter(follower=self.request.user)
+
+        return Post.objects.filter(
+            user_id__in=follow.values_list('following_id', flat=True)
+        ).order_by('-created_at')

@@ -18,4 +18,5 @@ urlpatterns=[
     path('comments/<int:pk>/like/', views.LikeCommentView.as_view(),name='like-comment'),
     path('comments/<int:pk>/unlike/', views.UnlikeCommentView.as_view(), name='unlike-comment'),
     path('user/<int:user_id>/', views.UserPostsView.as_view(), name='user-posts'),
+    path('home-feed/', views.HomeFeedView.as_view(), name='home-feed'),
 ]
