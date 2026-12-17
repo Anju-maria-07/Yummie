@@ -222,3 +222,11 @@ class UnlikeCommentView(generics.GenericAPIView):
                 {"message":"you have disliked the comment successfully!"},
                 status=status.HTTP_200_OK
             )
+
+class UserPostsView(generics.ListAPIView):
+    serializer_class=PostSerializer
+    permission_classes=[IsAuthenticated]
+
+    def get_queryset(self):
+        user_id=self.kwargs['user_id']
+        return Post.objects.filter(user_id=user_id)
