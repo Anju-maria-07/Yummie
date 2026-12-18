@@ -7,6 +7,7 @@ import { getCurrentUser, logoutUser } from './utils/auth';
 import { MainLayout } from './layouts/MainLayout';
 import { Home } from './pages/Home';
 import {Chat} from './pages/Chat';
+import {Profile} from './pages/profile';
 
 function App() {
 
@@ -49,6 +50,7 @@ function App() {
           <Home /> </>
         } />
         <Route path='/chat' element={<Chat />} />
+        <Route path='/profile' element={<Profile user={user} />} />
       </Route>
     </Routes>
 
