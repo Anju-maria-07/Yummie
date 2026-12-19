@@ -23,18 +23,15 @@ export function Profile({ user }) {
                         <h2>{user?.username}</h2>
                         <h1>{`${user?.first_name || ''} ${user?.last_name || ''}`}</h1>
 
-                        <p className='profile-bio'>
+                    </div>
+                    
+                      <p className='profile-bio'>
                             Food lover. Exploring new places and flavours
                         </p>
-                    </div>
-
                 </section>
 
                 <section className='profile-stats'>
-                    <div className='stats-menu'>
-                        <button>...</button>
-                    </div>
-
+                  
                     <div className='stats-list' >
                         <div>
                             <h1>0</h1>
@@ -52,6 +49,10 @@ export function Profile({ user }) {
                         </div>
                     </div>
 
+                      <div className='stats-menu'>
+                        <button>...</button>
+                    </div>
+
                 </section>
 
             </div>
@@ -61,6 +62,7 @@ export function Profile({ user }) {
 
                 <div className='profile-tabs'>
                     <button>Posts</button>
+                    <button>bytes</button>
                     <button>My YumIts</button>
                 </div>
 

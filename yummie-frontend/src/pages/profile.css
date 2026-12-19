@@ -38,9 +38,10 @@
     align-items:center;
 }
 .profile-header{
-    display:flex;
+    display:grid;
+    grid-template-columns:100px 1fr ;
     align-items:center;
-    gap:20px;
+    column-gap:10px;
 }
 .profile-info{
     flex:1;
@@ -57,7 +58,8 @@
 }
 .profile-bio{
     font-size:14px;
-    max-width: 400px;
+    grid-column: 1/-1;
+    max-width: 500px;
     line-height: 1.5;
     color:#777;
     margin-top:10px;
@@ -75,4 +77,33 @@
 .stats-list p{
     color:#777;
     margin-top:10px;
+}
+.stats-menu button{
+    font-size: 24px;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+}
+.profile-stats{
+    display:flex
+}
+.profile-tabs{
+    display:flex;
+    justify-content:start;
+    gap:50px;
+    border-bottom:1px solid #e0d5cd;
+    margin-top:40px;
+}
+.profile-tabs button{
+    font-size:16px;
+    border:none;
+    background:transparent;
+    cursor:pointer;
+    padding:12px 20px;
+    color:#502828;
+}
+.profile-tabs button:first-child{
+    color:#654321;
+    font-weight:bold;
+    border-bottom: 2px solid #b1885f;;
 }
