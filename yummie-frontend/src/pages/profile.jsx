@@ -1,6 +1,9 @@
+import { useState } from 'react';
 import './profile.css'
 
 export function Profile({ user }) {
+    const [activeTab, setActiveTab] = useState('posts');
+
     return (
         <div className='profile-page'>
 
@@ -24,14 +27,14 @@ export function Profile({ user }) {
                         <h1>{`${user?.first_name || ''} ${user?.last_name || ''}`}</h1>
 
                     </div>
-                    
-                      <p className='profile-bio'>
-                            Food lover. Exploring new places and flavours
-                        </p>
+
+                    <p className='profile-bio'>
+                        Food lover. Exploring new places and flavours
+                    </p>
                 </section>
 
                 <section className='profile-stats'>
-                  
+
                     <div className='stats-list' >
                         <div>
                             <h1>0</h1>
@@ -49,7 +52,7 @@ export function Profile({ user }) {
                         </div>
                     </div>
 
-                      <div className='stats-menu'>
+                    <div className='stats-menu'>
                         <button>...</button>
                     </div>
 
@@ -61,13 +64,37 @@ export function Profile({ user }) {
             <section className='profile-posts'>
 
                 <div className='profile-tabs'>
-                    <button>Posts</button>
-                    <button>bytes</button>
-                    <button>My YumIts</button>
+                    <button 
+                    className={activeTab === 'posts' ? 'active' : ''}
+                    onClick={() => setActiveTab('posts')}>
+                        Posts
+                    </button>
+                    <button 
+                    className={activeTab === 'bytes' ? 'active' : ''}
+                    onClick={() => setActiveTab('bytes')} >
+                        bytes
+                    </button>
+                    <button 
+                    className={activeTab === 'yumits' ? 'active' : ''}
+                    onClick={() => setActiveTab('yumits')} >
+                        My YumIts
+                    </button>
                 </div>
 
                 <div className='posts-grid'>
-
+                 {activeTab === 'posts' &&(
+                    <div className='post-tile'> 
+                        <img src='/images/food-post/chicken-hyderabadi-biryani-01.jpg'
+                        alt='Chicken Hydrabadi Biriyani' />
+                    </div>
+                 )}
+                 {activeTab === 'bytes' &&(
+                    <p>your bytes will appear here</p>
+                 )}
+                 {activeTab === 'yumits' &&(
+                    <p>Your yumits will appear here</p>
+                 )
+                 }
                 </div>
             </section>
         </div>
