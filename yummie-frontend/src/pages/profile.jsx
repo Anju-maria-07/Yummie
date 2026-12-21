@@ -1,8 +1,37 @@
-import { useState } from 'react';
+import { useState , useEffect} from 'react';
+import {getUserPosts} from '../utils/posts'
 import './profile.css'
 
 export function Profile({ user }) {
     const [activeTab, setActiveTab] = useState('posts');
+    const [posts, setPosts] = useState([]);
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState('');
+
+
+    useEffect(() => {
+
+        if(!user?.id) return;
+
+        async function fetchUserPosts(){
+            
+            try{
+                setLoading(true);
+                setError('');
+
+                const data= await getUserPosts(user.id);
+                setPosts(data.results || data);
+            }
+            catch(error){
+                setError(error.message)
+            }
+            finally{
+                setLoading(false);
+            }
+        }
+
+        fetchUserPosts();
+    }, [user?.id]);
 
     return (
         <div className='profile-page'>

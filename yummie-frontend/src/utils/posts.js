@@ -8,7 +8,7 @@ export async function getUserPosts(userId){
     );
 
     if(!response.ok){
-        throw new Error('Failed to fetch users posts')
+        throw new Error('Failed fetching users posts');
     }
 
     return await response.json()
