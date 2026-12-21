@@ -1,6 +1,76 @@
-import { useState , useEffect} from 'react';
-import {getUserPosts} from '../utils/posts'
+import { useState, useEffect } from 'react';
+import { getUserPosts } from '../utils/posts'
 import './profile.css'
+
+function PostCarousel({ post }) {
+    const [currentIndex, setCurrentIndex] = useState(0);
+
+    const mediaFiles = [...(post.media || [])].sort(
+        (a, b) => a.order - b.order
+    )
+
+    function handleScroll(event) {
+
+        const container = event.currentTarget;
+
+        const index = Math.round(
+            container.scrollLeft / container.clientWidth
+        )
+
+        setCurrentIndex(index);
+    }
+
+    return(
+        <div className='post-tile'>
+         
+         {mediaFiles.length> 0 ?(
+            <>
+            
+            <div className='post-carousel'
+            onScroll={handleScroll}
+            >
+                {mediaFiles.map(item => (
+
+                    <div className='post-slide'
+                    key={item.id}
+                    >
+                        {item.media_type === 'image' && (
+                            <img 
+                              src={item.file}
+                              alt={post.dish_name}
+                            />
+                        )}
+
+                        {item.media_type === 'video' && (
+                            <video 
+                              src={item.file}
+                              controls
+                              playsInline
+                            />
+                        )}
+
+                    </div>
+                ))}
+
+            </div>
+
+            {mediaFiles.length > 1 && (
+                <span className='media-counter'>
+                    {currentIndex +1}/{mediaFiles.length}
+                </span>
+            )}
+            </>
+         )
+         :(
+
+            <div className='no-media'>
+                <p>No media available</p>
+            </div>
+
+         )}
+        </div>
+    )
+}
 
 export function Profile({ user }) {
     const [activeTab, setActiveTab] = useState('posts');
@@ -11,27 +81,28 @@ export function Profile({ user }) {
 
     useEffect(() => {
 
-        if(!user?.id) return;
+        if (!user?.id) return;
 
-        async function fetchUserPosts(){
-            
-            try{
+        async function fetchUserPosts() {
+
+            try {
                 setLoading(true);
                 setError('');
 
-                const data= await getUserPosts(user.id);
+                const data = await getUserPosts(user.id);
                 setPosts(data.results || data);
             }
-            catch(error){
+            catch (error) {
                 setError(error.message)
             }
-            finally{
+            finally {
                 setLoading(false);
             }
         }
 
         fetchUserPosts();
     }, [user?.id]);
+
 
     return (
         <div className='profile-page'>
@@ -93,37 +164,58 @@ export function Profile({ user }) {
             <section className='profile-posts'>
 
                 <div className='profile-tabs'>
-                    <button 
-                    className={activeTab === 'posts' ? 'active' : ''}
-                    onClick={() => setActiveTab('posts')}>
+                    <button
+                        className={activeTab === 'posts' ? 'active' : ''}
+                        onClick={() => setActiveTab('posts')}>
                         Posts
                     </button>
-                    <button 
-                    className={activeTab === 'bytes' ? 'active' : ''}
-                    onClick={() => setActiveTab('bytes')} >
+                    <button
+                        className={activeTab === 'bytes' ? 'active' : ''}
+                        onClick={() => setActiveTab('bytes')} >
                         bytes
                     </button>
-                    <button 
-                    className={activeTab === 'yumits' ? 'active' : ''}
-                    onClick={() => setActiveTab('yumits')} >
+                    <button
+                        className={activeTab === 'yumits' ? 'active' : ''}
+                        onClick={() => setActiveTab('yumits')} >
                         My YumIts
                     </button>
                 </div>
 
                 <div className='posts-grid'>
-                 {activeTab === 'posts' &&(
-                    <div className='post-tile'> 
-                        <img src='/images/food-post/chicken-hyderabadi-biryani-01.jpg'
-                        alt='Chicken Hydrabadi Biriyani' />
-                    </div>
-                 )}
-                 {activeTab === 'bytes' &&(
-                    <p>your bytes will appear here</p>
-                 )}
-                 {activeTab === 'yumits' &&(
-                    <p>Your yumits will appear here</p>
-                 )
-                 }
+                    {activeTab === 'posts' && (
+                        <>
+                            {loading && (
+                                <p>Loading posts...</p>
+                            )}
+
+                            {error && (
+                                <p>{error}</p>
+                            )}
+
+                            {!loading && !error && posts.length === 0 && (
+                                <p>No posts yet.</p>
+                            )}
+
+                            {!loading && !error && posts.map(post => (
+
+                                <PostCarousel
+                                 post={post}
+                                 key={post.id}
+                                />   
+
+                            ))}
+
+                        </>
+
+                    )}
+
+                    {activeTab === 'bytes' && (
+                        <p>your bytes will appear here</p>
+                    )}
+                    {activeTab === 'yumits' && (
+                        <p>Your yumits will appear here</p>
+                    )
+                    }
                 </div>
             </section>
         </div>
