@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { getUserPosts } from '../utils/posts'
+import { getUserProfile } from '../utils/users';
 import './profile.css'
 
 function PostCarousel({ post }) {
@@ -20,54 +21,54 @@ function PostCarousel({ post }) {
         setCurrentIndex(index);
     }
 
-    return(
+    return (
         <div className='post-tile'>
-         
-         {mediaFiles.length> 0 ?(
-            <>
-            
-            <div className='post-carousel'
-            onScroll={handleScroll}
-            >
-                {mediaFiles.map(item => (
 
-                    <div className='post-slide'
-                    key={item.id}
+            {mediaFiles.length > 0 ? (
+                <>
+
+                    <div className='post-carousel'
+                        onScroll={handleScroll}
                     >
-                        {item.media_type === 'image' && (
-                            <img 
-                              src={item.file}
-                              alt={post.dish_name}
-                            />
-                        )}
+                        {mediaFiles.map(item => (
 
-                        {item.media_type === 'video' && (
-                            <video 
-                              src={item.file}
-                              controls
-                              playsInline
-                            />
-                        )}
+                            <div className='post-slide'
+                                key={item.id}
+                            >
+                                {item.media_type === 'image' && (
+                                    <img
+                                        src={item.file}
+                                        alt={post.dish_name}
+                                    />
+                                )}
+
+                                {item.media_type === 'video' && (
+                                    <video
+                                        src={item.file}
+                                        controls
+                                        playsInline
+                                    />
+                                )}
+
+                            </div>
+                        ))}
 
                     </div>
-                ))}
 
-            </div>
+                    {mediaFiles.length > 1 && (
+                        <span className='media-counter'>
+                            {currentIndex + 1}/{mediaFiles.length}
+                        </span>
+                    )}
+                </>
+            )
+                : (
 
-            {mediaFiles.length > 1 && (
-                <span className='media-counter'>
-                    {currentIndex +1}/{mediaFiles.length}
-                </span>
-            )}
-            </>
-         )
-         :(
+                    <div className='no-media'>
+                        <p>No media available</p>
+                    </div>
 
-            <div className='no-media'>
-                <p>No media available</p>
-            </div>
-
-         )}
+                )}
         </div>
     )
 }
@@ -77,6 +78,8 @@ export function Profile({ user }) {
     const [posts, setPosts] = useState([]);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState('');
+    const [profile, setProfile] = useState(null)
+    const [profileError, setProfileError] = useState('')
 
 
     useEffect(() => {
@@ -90,6 +93,7 @@ export function Profile({ user }) {
                 setError('');
 
                 const data = await getUserPosts(user.id);
+
                 setPosts(data.results || data);
             }
             catch (error) {
@@ -101,6 +105,27 @@ export function Profile({ user }) {
         }
 
         fetchUserPosts();
+    }, [user?.id]);
+
+    useEffect(() => {
+
+        if (!user?.id) return;
+
+        async function fetchUserProfile() {
+
+            try {
+                setProfileError('');
+                const data = await getUserProfile(user.id);
+                
+                setProfile(data);
+            }
+            catch (error) {
+                setProfileError(error.message);
+
+            }
+
+        }
+        fetchUserProfile();
     }, [user?.id]);
 
 
@@ -137,17 +162,17 @@ export function Profile({ user }) {
 
                     <div className='stats-list' >
                         <div>
-                            <h1>0</h1>
+                            <h1>{posts.length}</h1>
                             <p>Posts</p>
                         </div>
 
                         <div>
-                            <h1>0</h1>
+                            <h1>{profile?.followers_count ?? 0}</h1>
                             <p>Followers</p>
                         </div>
 
                         <div>
-                            <h1>0</h1>
+                            <h1>{profile?.following_count ?? 0}</h1>
                             <p>Following</p>
                         </div>
                     </div>
@@ -199,9 +224,9 @@ export function Profile({ user }) {
                             {!loading && !error && posts.map(post => (
 
                                 <PostCarousel
-                                 post={post}
-                                 key={post.id}
-                                />   
+                                    post={post}
+                                    key={post.id}
+                                />
 
                             ))}
 

@@ -1,7 +1,8 @@
+import API_BASE_URL from './config'
 
 export async function getUserPosts(userId){
     const response = await fetch(
-        `http://localhost:8000/api/posts/user/${userId}/`,
+        `${API_BASE_URL}/api/posts/user/${userId}/`,
         {
             credentials:'include'
         }
