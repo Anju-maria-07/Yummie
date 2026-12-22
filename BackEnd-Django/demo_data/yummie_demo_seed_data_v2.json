@@ -1,0 +1,275 @@
+{
+    "description": "Fictional Yummie demo data for a custom Django management command. This is not a native Django loaddata fixture.",
+    "default_demo_password": "YummieDemo123!",
+    "users": [
+        {
+            "key": "achu_demo",
+            "username": "achu_demo",
+            "email": "achu.demo@example.test",
+            "first_name": "Achu",
+            "last_name": "Thomas"
+        },
+        {
+            "key": "maya_demo",
+            "username": "maya_demo",
+            "email": "maya.demo@example.test",
+            "first_name": "Maya",
+            "last_name": "Nair"
+        },
+        {
+            "key": "arjun_demo",
+            "username": "arjun_demo",
+            "email": "arjun.demo@example.test",
+            "first_name": "Arjun",
+            "last_name": "Menon"
+        },
+        {
+            "key": "diya_demo",
+            "username": "diya_demo",
+            "email": "diya.demo@example.test",
+            "first_name": "Diya",
+            "last_name": "Joseph"
+        },
+        {
+            "key": "kevin_demo",
+            "username": "kevin_demo",
+            "email": "kevin.demo@example.test",
+            "first_name": "Kevin",
+            "last_name": "Mathew"
+        }
+    ],
+    "food_spots": [
+        {
+            "key": "burger_hub",
+            "name": "Burger Hub",
+            "address": "Kottayam, Kerala, India"
+        },
+        {
+            "key": "cafe_monsoon",
+            "name": "Cafe Monsoon",
+            "address": "Kochi, Kerala, India"
+        },
+        {
+            "key": "spice_route",
+            "name": "Spice Route Kitchen",
+            "address": "Thrissur, Kerala, India"
+        },
+        {
+            "key": "sugar_cloud",
+            "name": "Sugar Cloud",
+            "address": "Thiruvananthapuram, Kerala, India"
+        },
+        {
+            "key": "malabar_bites",
+            "name": "Malabar Bites",
+            "address": "Kozhikode, Kerala, India"
+        }
+    ],
+    "posts": [
+        {
+            "key": "achu_burger",
+            "user": "achu_demo",
+            "food_spot": "burger_hub",
+            "dish_name": "Loaded Beef Burger",
+            "description": "Juicy, cheesy and absolutely worth trying.",
+            "media": [
+                {
+                    "media_type": "image",
+                    "filename": null
+                }
+            ]
+        },
+        {
+            "key": "achu_fries",
+            "user": "achu_demo",
+            "food_spot": "burger_hub",
+            "dish_name": "Peri Peri Fries",
+            "description": "Crispy fries with a spicy peri peri kick.",
+            "media": []
+        },
+        {
+            "key": "maya_pasta",
+            "user": "maya_demo",
+            "food_spot": "cafe_monsoon",
+            "dish_name": "Creamy Mushroom Pasta",
+            "description": "A comforting bowl of creamy mushroom pasta.",
+            "media": [
+                {
+                    "media_type": "image",
+                    "filename": null
+                },
+                {
+                    "media_type": "image",
+                    "filename": null
+                }
+            ]
+        },
+        {
+            "key": "maya_coffee",
+            "user": "maya_demo",
+            "food_spot": "cafe_monsoon",
+            "dish_name": "Iced Coffee",
+            "description": "Cold coffee for a warm afternoon.",
+            "media": []
+        },
+        {
+            "key": "arjun_biryani",
+            "user": "arjun_demo",
+            "food_spot": "spice_route",
+            "dish_name": "Chicken Biryani",
+            "description": "Aromatic biryani with rich spices.",
+            "media": [
+                {
+                    "media_type": "image",
+                    "filename": null
+                }
+            ]
+        },
+        {
+            "key": "arjun_shawarma",
+            "user": "arjun_demo",
+            "food_spot": "spice_route",
+            "dish_name": "Chicken Shawarma",
+            "description": "A quick and delicious shawarma bite.",
+            "media": []
+        },
+        {
+            "key": "diya_cake",
+            "user": "diya_demo",
+            "food_spot": "sugar_cloud",
+            "dish_name": "Chocolate Truffle Cake",
+            "description": "Rich chocolate layers and smooth ganache.",
+            "media": [
+                {
+                    "media_type": "image",
+                    "filename": null
+                },
+                {
+                    "media_type": "image",
+                    "filename": null
+                },
+                {
+                    "media_type": "image",
+                    "filename": null
+                }
+            ]
+        },
+        {
+            "key": "diya_waffles",
+            "user": "diya_demo",
+            "food_spot": "sugar_cloud",
+            "dish_name": "Belgian Waffles",
+            "description": "Waffles topped with chocolate and fruit.",
+            "media": []
+        },
+        {
+            "key": "kevin_meal",
+            "user": "kevin_demo",
+            "food_spot": "malabar_bites",
+            "dish_name": "Malabar Chicken Meal",
+            "description": "A flavourful meal inspired by Malabar cuisine.",
+            "media": [
+                {
+                    "media_type": "image",
+                    "filename": null
+                }
+            ]
+        },
+        {
+            "key": "kevin_falooda",
+            "user": "kevin_demo",
+            "food_spot": "malabar_bites",
+            "dish_name": "Special Falooda",
+            "description": "A colourful, chilled dessert treat.",
+            "media": []
+        }
+    ],
+    "follows": [
+        {
+            "follower": "achu_demo",
+            "following": "maya_demo"
+        },
+        {
+            "follower": "achu_demo",
+            "following": "arjun_demo"
+        },
+        {
+            "follower": "maya_demo",
+            "following": "achu_demo"
+        },
+        {
+            "follower": "maya_demo",
+            "following": "diya_demo"
+        },
+        {
+            "follower": "arjun_demo",
+            "following": "achu_demo"
+        },
+        {
+            "follower": "diya_demo",
+            "following": "maya_demo"
+        },
+        {
+            "follower": "kevin_demo",
+            "following": "achu_demo"
+        },
+        {
+            "follower": "kevin_demo",
+            "following": "arjun_demo"
+        }
+    ],
+    "likes": [
+        {
+            "user": "maya_demo",
+            "post": "achu_burger"
+        },
+        {
+            "user": "arjun_demo",
+            "post": "achu_burger"
+        },
+        {
+            "user": "achu_demo",
+            "post": "maya_pasta"
+        },
+        {
+            "user": "kevin_demo",
+            "post": "diya_cake"
+        }
+    ],
+    "yum_its": [
+        {
+            "user": "maya_demo",
+            "post": "achu_burger"
+        },
+        {
+            "user": "achu_demo",
+            "post": "arjun_biryani"
+        },
+        {
+            "user": "kevin_demo",
+            "post": "diya_cake"
+        }
+    ],
+    "comments": [
+        {
+            "user": "maya_demo",
+            "post": "achu_burger",
+            "content": "That burger looks amazing!"
+        },
+        {
+            "user": "arjun_demo",
+            "post": "maya_pasta",
+            "content": "This looks so good."
+        },
+        {
+            "user": "achu_demo",
+            "post": "diya_cake",
+            "content": "I need to try this!"
+        },
+        {
+            "user": "kevin_demo",
+            "post": "arjun_biryani",
+            "content": "Biryani is always a good idea."
+        }
+    ]
+}
