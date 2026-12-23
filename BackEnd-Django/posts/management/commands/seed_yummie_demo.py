@@ -4,7 +4,7 @@ from pathlib import Path
 from django.core.management.base import BaseCommand
 from django.contrib.auth import get_user_model
 from foodspots.models import FoodSpot
-from Posts.models import Post
+from posts.models import Post
 
 class Command(BaseCommand):
 
@@ -87,7 +87,29 @@ class Command(BaseCommand):
         for post_data in data['posts']:
 
             post, created = Post.objects.get_or_create(
-                user=users[post-data['users']],
+                user=users[post_data['user']],
                 food_spot=food_spots[post_data['food_spot']],
-                
+                dish_name=post_data['dish_name'],
+                defaults={
+                    'description':post_data['description']
+                }
             )
+
+            posts[post_data['key']]=post
+
+            if created:
+
+                self.stdout.write(
+                    self.style.SUCCESS(
+                    f"Post {post.dish_name} created successfully!"
+                    )
+                )
+            else:
+
+                self.stdout.write(
+                    f"post {post.dish_name} already exists!"
+                )
+
+        self.stdout.write(
+            self.style.SUCCESS('All posts processed')
+        )
