@@ -3,6 +3,8 @@ from pathlib import Path
 
 from django.core.management.base import BaseCommand
 from django.contrib.auth import get_user_model
+from foodspots.models import FoodSpot
+from Posts.models import Post
 
 class Command(BaseCommand):
 
@@ -50,4 +52,42 @@ class Command(BaseCommand):
             )
 
         self.stdout.write('JSON file loaded successfully!')
-        self.stdout.write(f"Number of users: {len(data['users'])}")
+
+        food_spots = {}
+
+        for spot_data in data['food_spots']:
+
+            food_spot, created = FoodSpot.objects.get_or_create(
+                name=spot_data['name'],
+                defaults={
+                    'address': spot_data['address']
+                }
+            )
+
+            food_spots[spot_data['key']] = food_spot
+
+            if created:
+                self.stdout.write(
+                    self.style.SUCCESS(
+                        f"Foodspot {food_spot.name} created successfully!"
+                    )
+                )
+
+            else:
+                self.stdout.write(
+                    f"Foodspot {food_spot.name} already exists!"
+                )
+
+        self.stdout.write(
+            self.style.SUCCESS('All Foodspots processed!')
+        )
+
+        posts = {}
+
+        for post_data in data['posts']:
+
+            post, created = Post.objects.get_or_create(
+                user=users[post-data['users']],
+                food_spot=food_spots[post_data['food_spot']],
+                
+            )
