@@ -5,6 +5,7 @@ from django.core.management.base import BaseCommand
 from django.contrib.auth import get_user_model
 from foodspots.models import FoodSpot
 from posts.models import Post
+from connections.models import Follow
 
 class Command(BaseCommand):
 
@@ -112,4 +113,32 @@ class Command(BaseCommand):
 
         self.stdout.write(
             self.style.SUCCESS('All posts processed')
+        )
+
+        # CREATE FOLLOW RELATIONSHIP
+
+        for follow_data in data['follows']:
+
+            follow, created = Follow.objects.get_or_create(
+
+                follower=users[follow_data['follower']],
+                following = users[follow_data['following']]
+            )
+
+            if created:
+                self.stdout.write(
+                    self.style.SUCCESS(
+                        f"{follow.follower.username} now follows"
+                        f"{follow.following.username}"
+                    )
+                )
+
+            else:
+                self.stdout.write(
+                    f"{follow.follower.username} already follows"
+                    f"{follow.following.username}"
+                )
+
+        self.stdout.write(
+            self.style.SUCCESS('All follow relationships processed')
         )
