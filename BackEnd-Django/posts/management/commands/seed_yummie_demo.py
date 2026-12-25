@@ -4,7 +4,7 @@ from pathlib import Path
 from django.core.management.base import BaseCommand
 from django.contrib.auth import get_user_model
 from foodspots.models import FoodSpot
-from posts.models import Post
+from posts.models import Post, PostLike
 from connections.models import Follow
 
 class Command(BaseCommand):
@@ -141,4 +141,26 @@ class Command(BaseCommand):
 
         self.stdout.write(
             self.style.SUCCESS('All follow relationships processed')
+        )
+
+        for like_data in data['likes']:
+
+            like,created = PostLike.objects.get_or_create(
+                user=users[like_data['users']],
+                post=posts[like_data['post']]
+            )
+
+            if created:
+                self.stdout.write(
+                    self.style.SUCCESS(
+                        f"{like.user.username} liked {like.post.dish_name}!"
+                    )
+                )
+            else:
+                self.stdout.write(
+                    f"{like.user.username} already liked {like.post.dish_name}!"
+                )
+
+        self.stdout.write(
+            self.style.SUCCESS("all post likes processed!")
         )
