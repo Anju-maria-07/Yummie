@@ -289,6 +289,22 @@
         "user": "maya_demo",
         "comment": "comment_cake"
     }
+],
+"replies": [
+    {
+        "key": "reply_burger",
+        "user": "arjun_demo",
+        "post": "achu_burger",
+        "content": "I agree! Looks delicious.",
+        "reply_to": "comment_burger"
+    },
+    {
+        "key": "reply_pasta",
+        "user": "maya_demo",
+        "post": "maya_pasta",
+        "content": "Thank you! You should try it.",
+        "reply_to": "comment_pasta"
+    }
 ]
     
 }

@@ -234,3 +234,30 @@ class Command(BaseCommand):
                 )
 
         self.stdout.write('All comment likes processed!')
+
+
+        for reply_data in data['replies']:
+
+            reply, created = Comment.objects.get_or_create(
+                user=users[reply_data['user']],
+                post=posts[reply_data['post']],
+                content=reply_data['content'],
+                reply_to=comments[reply_data['reply_to']]
+            )
+
+            comments[reply_data['key']] = reply
+
+            if created:
+                self.stdout.write(
+                    self.style.SUCCESS(
+                        F"rEPLY BY {reply.user.username} created!"
+                    )
+                )
+            else:
+                self.stdout.write(
+                    f"Reply by {reply.user.username} already exists!"
+                )
+
+        self.stdout.write(
+            self.style.SUCCESS('All comment replies processed!')
+        )
