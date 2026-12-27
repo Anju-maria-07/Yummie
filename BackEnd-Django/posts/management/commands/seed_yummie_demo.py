@@ -4,7 +4,7 @@ from pathlib import Path
 from django.core.management.base import BaseCommand
 from django.contrib.auth import get_user_model
 from foodspots.models import FoodSpot
-from posts.models import Post, PostLike
+from posts.models import Post, PostLike,YumIt
 from connections.models import Follow
 
 class Command(BaseCommand):
@@ -146,7 +146,7 @@ class Command(BaseCommand):
         for like_data in data['likes']:
 
             like,created = PostLike.objects.get_or_create(
-                user=users[like_data['users']],
+                user=users[like_data['user']],
                 post=posts[like_data['post']]
             )
 
@@ -163,4 +163,28 @@ class Command(BaseCommand):
 
         self.stdout.write(
             self.style.SUCCESS("all post likes processed!")
+        )
+
+        for yumit_data in data['yum_its']:
+
+            yumit, created=YumIt.objects.get_or_create(
+                user=users[yumit_data['user']],
+                post=posts[yumit_data['post']]
+            )
+
+            if created:
+                self.stdout.write(
+                    self.style.SUCCESS(
+                        f"{yumit.user.username} wants to try "
+                        f"{yumit.post.dish_name}!"
+                    )
+                )
+            else:
+                self.stdout.write(
+                    f"{yumit.user.username} already yumited "
+                    f"{yumit.post.dish_name}!"
+                )
+
+        self.stdout.write(
+            self.style.SUCCESS("All yumits processed!")
         )
