@@ -4,7 +4,7 @@ from pathlib import Path
 from django.core.management.base import BaseCommand
 from django.contrib.auth import get_user_model
 from foodspots.models import FoodSpot
-from posts.models import Post, PostLike,YumIt
+from posts.models import Post, PostLike,YumIt,Comment
 from connections.models import Follow
 
 class Command(BaseCommand):
@@ -187,4 +187,28 @@ class Command(BaseCommand):
 
         self.stdout.write(
             self.style.SUCCESS("All yumits processed!")
+        )
+
+        for comment_data in data['comments']:
+
+            comment, created=Comment.objects.get_or_create(
+                user=users[comment_data['user']],
+                post=posts[comment_data['post']],
+                content=comment_data['content']
+            )
+
+            if created:
+                self.stdout.write(
+                    self.style.SUCCESS(
+                        f"{comment.user.username} commented on"
+                        f"{comment.post.dish_name}!"
+                    )
+                )
+            else:
+                self.stdout.write(
+                    f"Comment by {comment.user.username} already exists!"
+                )
+
+        self.stdout.write(
+            self.style.SUCCESS("All comments processed!")
         )
