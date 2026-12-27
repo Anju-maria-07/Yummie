@@ -4,7 +4,7 @@ from pathlib import Path
 from django.core.management.base import BaseCommand
 from django.contrib.auth import get_user_model
 from foodspots.models import FoodSpot
-from posts.models import Post, PostLike,YumIt,Comment
+from posts.models import Post, PostLike,YumIt,Comment,CommentLike
 from connections.models import Follow
 
 class Command(BaseCommand):
@@ -189,6 +189,8 @@ class Command(BaseCommand):
             self.style.SUCCESS("All yumits processed!")
         )
 
+        comments={}
+
         for comment_data in data['comments']:
 
             comment, created=Comment.objects.get_or_create(
@@ -196,6 +198,8 @@ class Command(BaseCommand):
                 post=posts[comment_data['post']],
                 content=comment_data['content']
             )
+
+            comments[comment_data['key']] = comment
 
             if created:
                 self.stdout.write(
@@ -212,3 +216,21 @@ class Command(BaseCommand):
         self.stdout.write(
             self.style.SUCCESS("All comments processed!")
         )
+
+        for like_data in data['comment_likes']:
+
+            comment_like,created=CommentLike.objects.get_or_create(
+                user=users[like_data['user']],
+                comment=comments[like_data['comment']]
+            )
+
+            if created:
+                self.stdout.write(
+                    f"{comment_like.user.username} liked a comment!"
+                )
+            else:
+                self.stdout.write(
+                    f"{comment_like.user.username} already likes this comment"
+                )
+
+        self.stdout.write('All comment likes processed!')

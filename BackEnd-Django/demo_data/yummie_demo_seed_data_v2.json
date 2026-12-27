@@ -251,25 +251,44 @@
         }
     ],
     "comments": [
-        {
-            "user": "maya_demo",
-            "post": "achu_burger",
-            "content": "That burger looks amazing!"
-        },
-        {
-            "user": "arjun_demo",
-            "post": "maya_pasta",
-            "content": "This looks so good."
-        },
-        {
-            "user": "achu_demo",
-            "post": "diya_cake",
-            "content": "I need to try this!"
-        },
-        {
-            "user": "kevin_demo",
-            "post": "arjun_biryani",
-            "content": "Biryani is always a good idea."
-        }
-    ]
+    {
+        "key": "comment_burger",
+        "user": "maya_demo",
+        "post": "achu_burger",
+        "content": "That burger looks amazing!"
+    },
+    {
+        "key": "comment_pasta",
+        "user": "arjun_demo",
+        "post": "maya_pasta",
+        "content": "This looks so good."
+    },
+    {
+        "key": "comment_cake",
+        "user": "achu_demo",
+        "post": "diya_cake",
+        "content": "I need to try this!"
+    },
+    {
+        "key": "comment_biryani",
+        "user": "kevin_demo",
+        "post": "arjun_biryani",
+        "content": "Biryani is always a good idea."
+    }
+],
+"comment_likes": [
+    {
+        "user": "achu_demo",
+        "comment": "comment_burger"
+    },
+    {
+        "user": "diya_demo",
+        "comment": "comment_pasta"
+    },
+    {
+        "user": "maya_demo",
+        "comment": "comment_cake"
+    }
+]
+    
 }
