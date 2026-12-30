@@ -3,8 +3,10 @@ from pathlib import Path
 
 from django.core.management.base import BaseCommand
 from django.contrib.auth import get_user_model
+from django.core.files import File
+
 from foodspots.models import FoodSpot
-from posts.models import Post, PostLike,YumIt,Comment,CommentLike
+from posts.models import Post, PostLike,YumIt,Comment,CommentLike,PostMedia
 from connections.models import Follow
 
 class Command(BaseCommand):
@@ -20,6 +22,12 @@ class Command(BaseCommand):
 
         with open(seed_file,'r', encoding='utf-8') as file:
             data=json.load(file)
+
+        demo_images_dir=(
+            Path(__file__).resolve().parents[3]
+            /'demo_data'
+            /'images'
+        )
 
         User=get_user_model()
 
@@ -114,6 +122,48 @@ class Command(BaseCommand):
         self.stdout.write(
             self.style.SUCCESS('All posts processed')
         )
+
+        for post_data in data['posts']:
+            post=posts[post_data['key']]
+
+            for index, media_data in enumerate(post_data['media']):
+                filename=media_data['filename']
+
+                if not filename:
+                    continue
+
+                source_path=demo_images_dir / filename
+
+                if not source_path.exists():
+                    self.stdout.write(
+                        self.style.WARNING(f"Image not found:{filename}")
+                    )
+                    continue
+
+                media,created=PostMedia.objects.get_or_create(
+                    post=post,
+                    order=index,
+                    defaults={
+                        'media_type': media_data['media_type']
+                    }
+                )
+
+                if not media.file:
+                    with open(source_path, 'rb') as image_file:
+                        media.media_type=media_data['media_type']
+                        media.file.save(
+                            filename,
+                            File(image_file),
+                            save=True
+                        )
+
+                    self.stdout.write(
+                        f"Media processed for {post.dish_name}:{filename}"
+                    )
+
+                self.stdout.write(
+                    self.style.SUCCESS("All post images processed!")
+                )
 
         # CREATE FOLLOW RELATIONSHIP
 
