@@ -27,6 +27,7 @@ class Command(BaseCommand):
             Path(__file__).resolve().parents[3]
             /'demo_data'
             /'images'
+            /'yummie_demo_images'
         )
 
         User=get_user_model()
@@ -161,9 +162,9 @@ class Command(BaseCommand):
                         f"Media processed for {post.dish_name}:{filename}"
                     )
 
-                self.stdout.write(
-                    self.style.SUCCESS("All post images processed!")
-                )
+        self.stdout.write(
+            self.style.SUCCESS("All post images processed!")
+        )
 
         # CREATE FOLLOW RELATIONSHIP
 
